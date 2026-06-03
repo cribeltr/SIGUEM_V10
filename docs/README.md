@@ -6,6 +6,11 @@ Documentación funcional de la app **Gestión de Equipos Críticos HHHA**.
 
 - **[documentacion-completa.md](documentacion-completa.md)** · **[.docx](documentacion-completa.docx)** — todo en uno: guía sencilla + diagramas + anexo de pseudocódigo.
 
+## Para reconstruir el programa con una IA
+
+- **[especificacion-construccion.md](especificacion-construccion.md)** · **[.docx](especificacion-construccion.docx)** — brief funcional para que una IA recree la **lógica** (sin la interfaz): modelo de datos con tipos, catálogos, reglas, operaciones, conciliación, contrato del backend, invariantes y **casos de prueba**.
+- **[ejemplos/maestro-ejemplo.xlsx](ejemplos/maestro-ejemplo.xlsx)** — formato real del archivo maestro de conciliación (hojas `PMP_AAAA` y `Registro_MP-AAAA`).
+
 ## Por separado
 
 | Documento | Para quién | Formatos |

@@ -2,6 +2,8 @@ node_modules/
 package-lock.json
 .DS_Store
 *.xlsx
+# excepción: ejemplos de documentación (maestro de conciliación) sí se versionan
+!docs/ejemplos/*.xlsx
 # respaldos / exports de datos generados (no son fuente)
 hhhadata*.json
 hhha-data-*.json
