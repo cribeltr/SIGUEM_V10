@@ -1,0 +1,48 @@
+# SIGEM · Batería de validación (gate de cada PR).
+# Replica las comprobaciones del proyecto: sintaxis de las fuentes, build
+# reproducible (app.html == apps-script/Index.html y en sincronía con las
+# fuentes) y smoke test con jsdom. Regla del proyecto: nada se entrega si la
+# batería no está 100 % verde.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  bateria:
+    name: Build + smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar jsdom (dependencia del smoke test)
+        run: npm install --no-save jsdom
+
+      - name: Sintaxis de las fuentes (node --check)
+        run: |
+          node --check src/hhha-core.js
+          node --check src/seed-data.js
+          node --check ui/app.js
+
+      - name: Build de archivo único
+        run: npm run build
+
+      - name: Artefactos idénticos (app.html == apps-script/Index.html)
+        run: cmp app.html apps-script/Index.html
+
+      - name: Artefactos en sincronía con las fuentes (sin diff tras el build)
+        run: git diff --exit-code -- app.html apps-script/Index.html
+
+      - name: Smoke test (arranca con la semilla y navega todas las vistas)
+        run: npm test
